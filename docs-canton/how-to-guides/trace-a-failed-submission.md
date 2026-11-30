@@ -24,7 +24,7 @@ Output:
 
   Next
     rerun with --export <file> to capture this rejection, then
-    dpm trace compare --prepared <prepared.json> --completion-file <file>
+    dpm trace --completion-file <file>
 ```
 The summary above is not saved anywhere. To keep the rejection, run the same command again with `--export`:
 ```bash

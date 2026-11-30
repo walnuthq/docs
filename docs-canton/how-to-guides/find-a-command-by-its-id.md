@@ -83,7 +83,7 @@ One transfer commits and prints its update ID. The other is rejected:
 
   Next
     rerun with --export <file> to capture this rejection, then
-    dpm trace compare --prepared <prepared.json> --completion-file <file>
+    dpm trace --completion-file <file>
 ```
 Either command can be the one rejected, and if the first transfer commits before the second one is interpreted, the second fails before sequencing with `CONTRACT_NOT_FOUND` and has no completion, so create a new asset and run both transfers again.
 
@@ -127,7 +127,7 @@ Output:
 
   Next
     rerun with --export <file> to capture this rejection, then
-    dpm trace compare --prepared <prepared.json> --completion-file <file>
+    dpm trace --completion-file <file>
 ```
 Look up the command ID again:
 ```bash

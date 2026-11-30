@@ -44,3 +44,5 @@ In the output:
 - `committed: no`: the command was only prepared. It was not sent to the ledger, so there is no update ID and no contract was created.
 - `prepared hash`: identifies the prepared command. It is not an update ID.
 - `(local; assigned at commit)`: the contract ID shown is a local one, because a prepared contract only gets its real ID when the transaction is committed.
+
+If the participant rejects the command, `prepare` prints the rejection the same way `submit` does, as shown in [Trace a failed submission](./trace-a-failed-submission.md).

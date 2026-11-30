@@ -38,6 +38,8 @@ Add `--choice <name>` and `--contract-id <id>` to exercise a choice, and `--comm
 
 Show what a command would do, without committing it. Takes the same command flags as `submit`. `--export <file>` saves the prepared artifact.
 
+If the participant rejects the command, `prepare` prints the same summary as `submit`, headed `✗ preparation failed`, and `--export <file>` saves the rejection. The source flags, such as `--daml-yaml`, work as they do for `submit`.
+
 **`open`**
 
 Reopen an exported trace or prepared artifact, without a ledger. Add `--visualize` to step through it.
