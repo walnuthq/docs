@@ -65,7 +65,7 @@ Output:
 ```bash
   FAIL  testOverSplitRejected
         message: Script execution failed on commit at FailureDemo:27:8: Failed with status: UNHANDLED_EXCEPTION/DA.Exception.AssertionFailed:AssertionFailed: splitQuantity must be between 1 and quantity - 1 Using Canton Error Category InvalidGivenCurrentSystemStateOther
-        <package-dir>/unittests/daml/FailureDemo.daml:27:8
+        FailureDemo.daml:27:8
         basis: daml test: FailureDemo
           25 |   cid <- submit issuer do
           26 |     createCmd Asset with issuer; owner = alice; name = "GOLD"; quantity = 100
@@ -73,7 +73,7 @@ Output:
                       ^
           28 |     exerciseCmd cid Split with splitQuantity = 0
           29 |   pure ()
-        <package-dir>/daml/Asset.daml:41:20
+        Asset.daml:41:20
         basis: damlc inspect: Asset
           39 |       controller owner
           40 |       do
@@ -96,7 +96,7 @@ DPM trace test
 Results
   FAIL  testOverSplitRejected
         message: Script execution failed on commit at FailureDemo:27:8: Failed with status: UNHANDLED_EXCEPTION/DA.Exception.AssertionFailed:AssertionFailed: splitQuantity must be between 1 and quantity - 1 Using Canton Error Category InvalidGivenCurrentSystemStateOther
-        <package-dir>/unittests/daml/FailureDemo.daml:27:8
+        FailureDemo.daml:27:8
         basis: daml test: FailureDemo
           25 |   cid <- submit issuer do
           26 |     createCmd Asset with issuer; owner = alice; name = "GOLD"; quantity = 100
