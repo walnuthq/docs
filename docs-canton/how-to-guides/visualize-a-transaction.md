@@ -153,6 +153,72 @@ filter cleared
 dpm-trace[Alice]> q
 ```
 
+## Show the Daml source of an event
+
+`s` prints the Daml code that defines the current event: the template for a `CREATE`, the choice for an `EXERCISE`. It reads source positions from a `daml-debug-info/v1` file that you pass with `--debug-info`. No tool generates this file yet; compiler support is tracked in [walnuthq/dpm-trace#17](https://github.com/walnuthq/dpm-trace/issues/17). Until then, write it by hand for the templates and choices you want to step through.
+
+Without the file, `s` says what is missing:
+```bash
+dpm-trace[Alice]> s
+no source location available for this event; pass --debug-info <file>
+no tool generates it yet; format: https://docs.walnut.dev/how-to-guides/visualize-a-transaction#show-the-daml-source-of-an-event
+```
+For the `Split` above, the file needs the `Asset` template and its `Split` choice. Save it as `asset-debug-info.json`:
+```json
+{
+  "schema": "daml-debug-info/v1",
+  "packageId": "<package-id>",
+  "sourceRoot": "<path-to-daml-project>/daml",
+  "files": [
+    {
+      "path": "Asset.daml",
+      "entities": [
+        { "qualifiedName": "Asset:Asset", "kind": "template", "startLine": 13 },
+        { "qualifiedName": "Asset:Asset.Split", "kind": "choice", "startLine": 36 }
+      ]
+    }
+  ]
+}
+```
+- `packageId`: the part of the event's `template:` line before `:Asset:Asset`. An entry for another package ID does not match.
+- `sourceRoot`: the directory that `path` is relative to.
+- `qualifiedName`: `Module:Template` for a template, `Module:Template.Choice` for a choice.
+- `startLine`: the line of the `template` or `choice` keyword.
+
+Open the `Split` again with the file:
+```bash
+dpm trace <update-id> --submitter "$LEDGER" --read-as "$ALICE" --visualize \
+  --debug-info asset-debug-info.json
+```
+Each step now has a `source:` line, and `s` prints the code around it:
+```bash
+dpm-trace[Alice]> s
+<path-to-daml-project>/daml/Asset.daml:36
+  34 |
+  35 |     -- | Split `splitQuantity` off into a separate asset, keeping the remainder.
+> 36 |     choice Split : (ContractId Asset, ContractId Asset)
+  37 |       with
+  38 |         splitQuantity : Int
+dpm-trace[Alice]> n
+------------------------------------------------------------------------
+Step 2/3 CREATE 1
+template: <package-id>:Asset:Asset
+source: <path-to-daml-project>/daml/Asset.daml:13  (Asset:Asset)
+...
+dpm-trace[Alice]> s
+<path-to-daml-project>/daml/Asset.daml:13
+  11 | -- the whole asset, split it into two, or burn it. Every operation is guarded
+  12 | -- so the unit tests can demonstrate both happy paths and rejected submissions.
+> 13 | template Asset
+  14 |   with
+  15 |     issuer : Party
+```
+If the file is loaded but has no entry for an event, `s` names the event it looked for, so you can check `packageId` and `qualifiedName`:
+```bash
+no source location available for this event; the --debug-info files have no entry for <package-id>:Asset:Asset
+```
+The test fixture [`token-debug-info.json`](https://github.com/walnuthq/dpm-trace/blob/main/tests/fixtures/debug-info/token-debug-info.json) shows the same format.
+
 ## Read the same transaction as another party
 
 To see how another party's view differs, `Transfer` the asset of 20 from `Alice` to `Bob`. Pass its contract ID, the `_2` value in the `Split` choice result:

@@ -18,6 +18,6 @@ Commands available after `--visualize`. Type `help` in the session for the full 
 | `vars`, `json` | Print every field of the current event, or the event as JSON. |
 | `b <spec>`, `c` | Set a breakpoint on a step number (`b 3`) or a template or choice name (`b Split`), and run to the next breakpoint. |
 | `diff` | Show the contracts this transaction created and archived. |
-| `s` | Show the source of the current event. |
+| `s` | Show the source of the current event. Needs `--debug-info`; see [Show the Daml source of an event](../how-to-guides/visualize-a-transaction.md#show-the-daml-source-of-an-event). |
 | `context` | Say what the trace does and does not contain. |
 | `help`, `q` | List all commands, or leave the session. |
