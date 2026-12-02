@@ -71,7 +71,7 @@ dpm trace test <package-dir>
 | `--print-json` | Prints the `dpm-trace/test-report/v0` JSON report and exits. |
 | `--daml-yaml <file>` | Sets the `daml.yaml` whose sources are searched for failure locations. It can be repeated and defaults to the package's. |
 | `--source-root <path>` | Adds a local Daml source root for failure locations. It can be repeated. |
-| `--debug-info <file>` | Reads source positions from a `daml-debug-info/v1` file. It can be repeated. |
+| `--debug-info <file>` | Reads source positions from a `daml-debug-info/v1` file. It can be repeated. No tool generates one yet, so write it by hand; see [Show the Daml source of an event](../how-to-guides/visualize-a-transaction.md#show-the-daml-source-of-an-event). |
 | `--dar <file>` | Checks the failure text against the compiled package with `damlc inspect`. It can be repeated. With `--integration`, deploys the first DAR instead of building one. |
 | `--damlc <path>` | Sets the `dpm`, `daml` or `damlc` executable that inspects the DAR. It defaults to the `--daml` value. |
 | `--max-source-locations <n>` | Sets the maximum number of source locations per failure. It defaults to 6. |
@@ -130,7 +130,7 @@ Flags:
   --daml-yaml PATH           daml.yaml for local source diagnostics. Repeatable.
   --dar PATH                 Local DAR, verified with damlc inspect. Repeatable.
   --damlc PATH               dpm, daml or damlc executable for inspection. Defaults to dpm.
-  --debug-info PATH          daml-debug-info/v1 file for source positions. Repeatable.
+  --debug-info PATH          JSON file mapping templates and choices to source lines. No tool generates it yet; format: https://docs.walnut.dev/how-to-guides/visualize-a-transaction#show-the-daml-source-of-an-event. Repeatable.
   --wait SECONDS             Retry while the update is not yet visible on this participant.
   --visualize                Open the interactive visualizer over the trace.
   --export PATH              Write a portable trace artifact. Alias of --out.
@@ -179,7 +179,7 @@ Flags:
   --no-trees                 Summary and failures only, for compact CI logs.
   --daml-yaml PATH           daml.yaml for source diagnostics. Repeatable. Defaults to the package's.
   --source-root PATH         Local Daml source root for diagnostics. Repeatable.
-  --debug-info PATH          daml-debug-info/v1 file for source positions. Repeatable.
+  --debug-info PATH          JSON file mapping templates and choices to source lines. No tool generates it yet; format: https://docs.walnut.dev/how-to-guides/visualize-a-transaction#show-the-daml-source-of-an-event. Repeatable.
   --max-source-locations N   Maximum diagnostics per failure. Defaults to 6.
   --keep-artifacts           Keep the temporary run directory. Ignored with --ledger-url.
   --dar PATH                 Local DAR to verify failures with damlc inspect. Repeatable.
