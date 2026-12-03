@@ -77,7 +77,7 @@ Prepared command
   cost:         0 traffic (request 0, response 0)
 
 Commands
-  [0] create Asset:Asset  issuer=Issuer::12206747c65243c1f7fc92787d5c7d0af50006b160c6231ef19a9125054453278dc7  name=GOLD  owner=Alice::12206747c65243c1f7fc92787d5c7d0af50006b160c6231ef19a9125054453278dc7
+  [0] create Asset:Asset  issuer=Issuer::12206747...278dc7  name=GOLD  owner=Alice::12206747...278dc7  quantity=100
 
 Transaction (as the participant would commit it)
   └── [0] CREATE Asset:Asset

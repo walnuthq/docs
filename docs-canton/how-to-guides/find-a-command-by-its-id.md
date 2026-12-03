@@ -78,7 +78,7 @@ One transfer commits and prints its update ID. The other is rejected:
   'Rejected transaction is referring to locked contracts '
 
   Command                                              (what you sent)
-    exercise Asset:Asset:Transfer on 006bbff...  newOwner=Bob::12206f5e34dacf518ca87d87e1fddc5eee2be0f9f879e1694620b51e44a4a976d831
+    exercise Asset:Asset:Transfer on 006bbff...  newOwner=Bob::12206f5e...76d831
     act-as Alice::12206747...278dc7    command id race-a    offset -
 
   Next
@@ -122,7 +122,7 @@ Output:
   'Command submission already exists.'
 
   Command                                              (what you sent)
-    create Asset:Asset  issuer=Issuer::12206747c65243c1f7fc92787d5c7d0af50006b160c6231ef19a9125054453278dc7  owner=Alice::12206747c65243c1f7fc92787d5c7d0af50006b160c6231ef19a9125054453278dc7  name=GOLD
+    create Asset:Asset  issuer=Issuer::12206747...278dc7  owner=Alice::12206747...278dc7  name=GOLD  quantity=100
     act-as Issuer::12206747...278dc7    command id create-gold-asset    offset -
 
   Next
