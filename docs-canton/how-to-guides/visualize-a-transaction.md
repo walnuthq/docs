@@ -193,7 +193,7 @@ dpm trace <update-id> --submitter "$LEDGER" --read-as "$ALICE" --visualize \
 Each step now has a `source:` line, and `s` prints the code around it:
 ```bash
 dpm-trace[Alice]> s
-<path-to-daml-project>/daml/Asset.daml:36
+Asset.daml:36
   34 |
   35 |     -- | Split `splitQuantity` off into a separate asset, keeping the remainder.
 > 36 |     choice Split : (ContractId Asset, ContractId Asset)
@@ -203,10 +203,10 @@ dpm-trace[Alice]> n
 ------------------------------------------------------------------------
 Step 2/3 CREATE 1
 template: <package-id>:Asset:Asset
-source: <path-to-daml-project>/daml/Asset.daml:13  (Asset:Asset)
+source: Asset.daml:13  (Asset:Asset)
 ...
 dpm-trace[Alice]> s
-<path-to-daml-project>/daml/Asset.daml:13
+Asset.daml:13
   11 | -- the whole asset, split it into two, or burn it. Every operation is guarded
   12 | -- so the unit tests can demonstrate both happy paths and rejected submissions.
 > 13 | template Asset
