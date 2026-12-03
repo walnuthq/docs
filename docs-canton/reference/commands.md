@@ -72,7 +72,7 @@ dpm trace test <package-dir>
 | `--daml-yaml <file>` | Sets the `daml.yaml` whose sources are searched for failure locations. It can be repeated and defaults to the package's. |
 | `--source-root <path>` | Adds a local Daml source root for failure locations. It can be repeated. |
 | `--debug-info <file>` | Reads source positions from a `daml-debug-info/v1` file. It can be repeated. No tool generates one yet, so write it by hand; see [Show the Daml source of an event](../how-to-guides/visualize-a-transaction.md#show-the-daml-source-of-an-event). |
-| `--dar <file>` | Checks the failure text against the compiled package with `damlc inspect`. It can be repeated. With `--integration`, deploys the first DAR instead of building one. |
+| `--dar <file>` | Shows failure locations from the Daml sources the DAR bundles, and checks the failure text against the compiled package with `damlc inspect`. A file loaded with `--daml-yaml` or `--source-root` takes precedence over the same module in the DAR. It can be repeated. With `--integration`, deploys the first DAR instead of building one. |
 | `--damlc <path>` | Sets the `dpm`, `daml` or `damlc` executable that inspects the DAR. It defaults to the `--daml` value. |
 | `--max-source-locations <n>` | Sets the maximum number of source locations per failure. It defaults to 6. |
 | `--keep-artifacts` | Keeps the temporary run directory. It is ignored with `--ledger-url`. |
@@ -128,7 +128,7 @@ Flags:
   --token-file PATH          Bearer token file. Alias of --access-token-file.
   --completion-file PATH     Inspect a captured completion instead of an update.
   --daml-yaml PATH           daml.yaml for local source diagnostics. Repeatable.
-  --dar PATH                 Local DAR, verified with damlc inspect. Repeatable.
+  --dar PATH                 Local DAR. Shows source lines from the sources it bundles, verified with damlc inspect. Repeatable.
   --damlc PATH               dpm, daml or damlc executable for inspection. Defaults to dpm.
   --debug-info PATH          JSON file mapping templates and choices to source lines. No tool generates it yet; format: https://docs.walnut.dev/how-to-guides/visualize-a-transaction#show-the-daml-source-of-an-event. Repeatable.
   --wait SECONDS             Retry while the update is not yet visible on this participant.
@@ -182,7 +182,7 @@ Flags:
   --debug-info PATH          JSON file mapping templates and choices to source lines. No tool generates it yet; format: https://docs.walnut.dev/how-to-guides/visualize-a-transaction#show-the-daml-source-of-an-event. Repeatable.
   --max-source-locations N   Maximum diagnostics per failure. Defaults to 6.
   --keep-artifacts           Keep the temporary run directory. Ignored with --ledger-url.
-  --dar PATH                 Local DAR to verify failures with damlc inspect. Repeatable.
+  --dar PATH                 Local DAR. Shows source lines from the sources it bundles, verified with damlc inspect. Repeatable.
   --damlc PATH               dpm, daml or damlc executable for inspection. Defaults to --daml.
   --integration DIR          Run the integration tests in DIR against a local Canton that dpm trace starts and stops, or against persistent participants with --ledger-url.
   --canton-jar PATH          Canton JAR to start for --integration. Defaults to $DPM_TRACE_CANTON_JAR.
