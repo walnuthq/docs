@@ -84,3 +84,8 @@ Output:
 
   Context   submission 5ec51247-1c33-48a...
 ```
+
+To fail a CI step when a comparison finds a difference, add `--exit-code`. The command then exits 1 when the two sides differ or the completion did not commit, and 2 when it cannot compare, for example when a file is missing or the ledger cannot be reached.
+```bash
+dpm trace compare baseline.trace.json candidate.trace.json --exit-code
+```
