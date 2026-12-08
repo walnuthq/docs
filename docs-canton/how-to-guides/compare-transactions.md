@@ -46,6 +46,8 @@ Output:
 
   Context   read-as Issuer::12206747...278dc7   sync 2026-10-21T13:01:09.567424Z
 ```
+Each change names the field that moved. A change inside a record, a list or a variant is reported at its path, such as `terms.price.amount` or `inputHoldingCids[1]`. The compact view lists the first three changes of an event and says how many more there are; `--full` lists all of them.
+
 To check that the ledger committed what you prepared, compare the prepared file with the GOLD update. Use the same `<gold-update-id>` as above.
 ```bash
 dpm trace compare \
@@ -85,7 +87,7 @@ Output:
   Context   submission 5ec51247-1c33-48a...
 ```
 
-To fail a CI step when a comparison finds a difference, add `--exit-code`. The command then exits 1 when the two sides differ or the completion did not commit, and 2 when it cannot compare, for example when a file is missing or the ledger cannot be reached.
+To fail a CI step when a comparison finds a difference, add `--exit-code`. The command then exits 1 when the two sides differ or the completion did not commit, and 2 when it cannot compare, for example when a file is missing or the ledger cannot be reached. Contract ids are not compared, so a candidate run that created the same contracts with new ids still exits 0.
 ```bash
 dpm trace compare baseline.trace.json candidate.trace.json --exit-code
 ```
