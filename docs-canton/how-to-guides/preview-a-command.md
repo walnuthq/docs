@@ -7,7 +7,7 @@ description: 'Preview a command'
 `dpm trace prepare` shows what a command would do by asking the participant to work out the whole transaction it would produce without committing it, so nothing is written to the ledger.
 ```bash
 dpm trace prepare \
-  --submitter "$LEDGER" \
+  --ledger-url "$LEDGER" \
   --act-as "$ISSUER" \
   --template '#asset:Asset:Asset' \
   --arg issuer="$ISSUER" --arg owner="$ALICE" \

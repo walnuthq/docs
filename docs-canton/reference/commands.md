@@ -10,8 +10,8 @@ Each subcommand has one entry below, and the full `dpm trace --help` and `dpm tr
 
 Inspect a successful transaction by update ID, or a failed submission through its completion data.
 ```bash
-dpm trace <update-id> --submitter <url> --read-as <party>
-dpm trace --command-id <id> --submitter <url> --act-as <party>
+dpm trace <update-id> --ledger-url <url> --read-as <party>
+dpm trace --command-id <id> --ledger-url <url> --act-as <party>
 dpm trace --completion-file <file>
 ```
 Add `--visualize` to step through the result, `--export <file>` to save it, and `--print-json` to print the normalized trace as JSON.
@@ -29,7 +29,7 @@ The error codes come from Canton, and `dpm trace` prints them as the participant
 
 Submit a command and print the update ID. On failure, it prints the rejection, and `--export <file>` saves it.
 ```bash
-dpm trace submit --submitter <url> --act-as <party> \
+dpm trace submit --ledger-url <url> --act-as <party> \
   --template '#package:Module:Template' --arg <field>=<value>
 ```
 Add `--choice <name>` and `--contract-id <id>` to exercise a choice, and `--command-id <id>` to set the command ID yourself.
@@ -49,8 +49,8 @@ dpm trace open <file>
 
 Compare two updates, a prepared command and an update, or a prepared command and a completion.
 ```bash
-dpm trace compare <baseline-update-id> <candidate-update-id> --submitter <url> --read-as <party>
-dpm trace compare --prepared <file> --update <update-id> --submitter <url> --read-as <party>
+dpm trace compare <baseline-update-id> <candidate-update-id> --ledger-url <url> --read-as <party>
+dpm trace compare --prepared <file> --update <update-id> --ledger-url <url> --read-as <party>
 dpm trace compare --prepared <file> --completion-file <file>
 ```
 
@@ -125,11 +125,11 @@ Commands:
   install-plugin   Register this binary as a DPM component.
 
 Flags:
-  --submitter URL            Ledger JSON API base URL. Alias of --ledger-url, --participant-url.
+  --ledger-url URL           Ledger JSON API base URL.
   --scan-url URL             Scan API base URL, e.g. https://.../api/scan.
   --read-as PARTY            Party to read as. Repeatable. Alias of --party.
   --token TOKEN              Bearer token for the Ledger JSON API.
-  --token-file PATH          Bearer token file. Alias of --access-token-file.
+  --token-file PATH          Bearer token file.
   --completion-file PATH     Inspect a captured completion instead of an update.
   --daml-yaml PATH           daml.yaml for local source diagnostics. Repeatable.
   --dar PATH                 Local DAR. Shows source lines from the sources it bundles, verified with damlc inspect. Repeatable.
@@ -152,7 +152,7 @@ Flags:
   -h, --help                 Show this help.
 
 Examples:
-  dpm trace <update-id> --submitter http://localhost:7575 --read-as '<party>'
+  dpm trace <update-id> --ledger-url http://localhost:7575 --read-as '<party>'
   dpm trace open trace.json --visualize
   dpm trace --completion-file completion.json --daml-yaml ./daml.yaml
   dpm trace compare --prepared prepared.json --update <update-id>

@@ -18,7 +18,7 @@ A participant that requires a token checks it on every request to its JSON Ledge
 Pass the participant's JSON Ledger API URL, the party to read as, and the token. Use `--token-file` to keep the token out of your shell history:
 ```bash
 dpm trace <update-id> \
-  --submitter https://participant.example.com \
+  --ledger-url https://participant.example.com \
   --read-as '<party-id>' \
   --token-file ./token.txt
 ```
