@@ -31,3 +31,8 @@ Fields of an event in the tree:
 - `witnesses`: the parties that saw the event, within the party you read as.
 - `argument` and `result`: the choice argument and its return value.
 - `payload`: the contract's fields.
+
+Notes under the tree:
+
+- `ids can skip`: the Ledger API does not return fetches or events your read-as parties cannot see, so their IDs are missing.
+- `witnesses shows only read-as parties`: other parties can also see the event.
