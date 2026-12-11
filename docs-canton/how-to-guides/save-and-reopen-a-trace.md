@@ -9,12 +9,12 @@ description: 'Save and reopen a trace'
 To try it, first submit a command and prepare the same command:
 ```bash
 # a committed update, which prints its update ID
-dpm trace submit --submitter "$LEDGER" --act-as "$ISSUER" \
+dpm trace submit --ledger-url "$LEDGER" --act-as "$ISSUER" \
   --template '#asset:Asset:Asset' \
   --arg issuer="$ISSUER" --arg owner="$ALICE" --arg name=GOLD --arg quantity=100
 
 # the same command, prepared and not committed
-dpm trace prepare --submitter "$LEDGER" --act-as "$ISSUER" \
+dpm trace prepare --ledger-url "$LEDGER" --act-as "$ISSUER" \
   --template '#asset:Asset:Asset' \
   --arg issuer="$ISSUER" --arg owner="$ALICE" --arg name=GOLD --arg quantity=100 \
   --export create.prepared.json
@@ -22,7 +22,7 @@ dpm trace prepare --submitter "$LEDGER" --act-as "$ISSUER" \
 The first command prints an update ID, for example `122010d3ce4186f9a2d1f5737d6198c3e6ea6c51ec50b591d8a1e9a77f67bc8ca3e4`. Pass it to `dpm trace` to save the trace of that update:
 ```bash
 dpm trace 122010d3ce4186f9a2d1f5737d6198c3e6ea6c51ec50b591d8a1e9a77f67bc8ca3e4 \
-  --submitter "$LEDGER" --read-as "$ISSUER" --export create.trace.json
+  --ledger-url "$LEDGER" --read-as "$ISSUER" --export create.trace.json
 ```
 Open it with `dpm trace open`, which needs no ledger:
 ```bash

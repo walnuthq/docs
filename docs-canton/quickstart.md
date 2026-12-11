@@ -34,7 +34,7 @@ If you prefer to set this up yourself, start a local ledger with [dpm sandbox](h
 To create an `Asset` as the issuer, we use `dpm trace submit`:
 ```bash
 dpm trace submit \
-  --submitter "$LEDGER" \
+  --ledger-url "$LEDGER" \
   --act-as "$ISSUER" \
   --template '#asset:Asset:Asset' \
   --arg issuer="$ISSUER" --arg owner="$ALICE" \
@@ -44,7 +44,7 @@ Output is the update ID:
 ```bash
 12208cc4c75617b64417ef7d2b3a5a4352156b1082e6ca2d0569686eecd1e9f82cab
 ```
-- `--submitter`: URL of the participant's JSON Ledger API.
+- `--ledger-url`: URL of the participant's JSON Ledger API.
 - `--act-as`: the party that submits the command.
 - `--template`: the template to create, as `#package:Module:Template`.
 - `--arg`: input field of the contract; in our example `issuer` is `Issuer`, `owner` is `Alice`, `name` is the name of the asset (`GOLD`), and `quantity` is how much of it there is (`100`).
@@ -52,10 +52,10 @@ Output is the update ID:
 Pass the update ID and the party to read as.
 ```bash
 dpm trace 12208cc4c75617b64417ef7d2b3a5a4352156b1082e6ca2d0569686eecd1e9f82cab \
-  --submitter "$LEDGER" --read-as "$ISSUER"
+  --ledger-url "$LEDGER" --read-as "$ISSUER"
 ```
 Both flags are required:
-- `--submitter`: the participant's JSON Ledger API URL, the ledger to read the update from. Without it, `dpm trace` has no source and fails with `choose a source`. That error names `--ledger-url`, which is another name for `--submitter`.
+- `--ledger-url`: the participant's JSON Ledger API URL, the ledger to read the update from. Without it, `dpm trace` has no source and fails with `choose a source`.
 - `--read-as`: the party whose view of the update you want. Events and data that this party is not allowed to see are left out.
 ```bash
 Canton trace
@@ -87,7 +87,7 @@ In this trace there is one `CREATE` event: `Issuer` signs it, and `Alice` sees i
 Read the same update as `Alice`.
 ```bash
 dpm trace 12208cc4c75617b64417ef7d2b3a5a4352156b1082e6ca2d0569686eecd1e9f82cab \
-  --submitter "$LEDGER" --read-as "$ALICE"
+  --ledger-url "$LEDGER" --read-as "$ALICE"
 ```
 Output:
 ```bash
@@ -117,7 +117,7 @@ Trace
 Now read the same update as `Bob`.
 ```bash
 dpm trace 12208cc4c75617b64417ef7d2b3a5a4352156b1082e6ca2d0569686eecd1e9f82cab \
-  --submitter "$LEDGER" --read-as "$BOB"
+  --ledger-url "$LEDGER" --read-as "$BOB"
 ```
 Output:
 ```bash
@@ -127,7 +127,7 @@ error: POST http://127.0.0.1:6113/v2/updates/update-by-id failed with HTTP 404: 
 `Bob` is hosted on `participant2`, not on the participant behind `LEDGER`. To ask Bob's own participant, use `LEDGER2`:
 ```bash
 dpm trace 12208cc4c75617b64417ef7d2b3a5a4352156b1082e6ca2d0569686eecd1e9f82cab \
-  --submitter "$LEDGER2" --read-as "$BOB"
+  --ledger-url "$LEDGER2" --read-as "$BOB"
 ```
 The answer is the same `UPDATE_NOT_FOUND`, now with `"participant":"participant2"` in its context, because even on his own participant `Bob` is not a stakeholder of this asset.
 
