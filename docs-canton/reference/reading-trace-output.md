@@ -8,7 +8,7 @@ description: 'Fields of the dpm trace header and event tree'
 
 - **Trace artifact**: describes the file you exported (`schema`, `update`, `kind`, `source`, `read-as`, `events`). This is printed only by `open`.
 - **Canton trace**: the transaction header.
-- **Trace**: the tree of events, one line per event, like `[ID] KIND Template.Choice`.
+- **Trace**: the tree of events, one line per event, like `[ID] KIND Template.Choice`. An interface choice is named by its interface instead, like `[ID] EXERCISE Interface.Choice`.
 
 Fields of the Canton trace header:
 
@@ -24,6 +24,7 @@ Fields of the Canton trace header:
 
 Fields of an event in the tree:
 
+- `template`: for an interface choice, the template that implements it.
 - `contract`: the contract ID, shortened.
 - `consuming`: whether an exercise archives the contract.
 - `actors`: the parties that exercised the choice.

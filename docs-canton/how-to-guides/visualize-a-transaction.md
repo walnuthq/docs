@@ -136,7 +136,7 @@ matches: kind create
    [2] 1 CREATE Asset:Asset
  > [3] 2 CREATE Asset:Asset
 ```
-You can also filter by `template`, `choice`, `party`, `contract`, `package`, `id`, `payload` or `synchronizer`. Matching is partial and case-insensitive, so `filter party Alice` works without the party's fingerprint. See [Visualizer commands](../reference/visualizer-commands.md).
+You can also filter by `template`, `choice`, `interface`, `party`, `contract`, `package`, `id`, `payload` or `synchronizer`. Matching is partial and case-insensitive, so `filter party Alice` works without the party's fingerprint. See [Visualizer commands](../reference/visualizer-commands.md).
 
 `payload <text>` prints only the lines of the current event's payload, argument and result that contain the text:
 ```bash
