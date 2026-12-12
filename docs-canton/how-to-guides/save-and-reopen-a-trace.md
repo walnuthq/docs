@@ -57,6 +57,8 @@ Trace
     ├── observers: Alice
     ├── witnesses: Issuer
     └── payload: { issuer: Issuer, name: GOLD, owner: Alice, quantity: 100 }
+
+note: witnesses shows only read-as parties; other parties may also see these events.
 ```
 The prepared command opens the same way:
 ```bash

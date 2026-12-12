@@ -79,6 +79,7 @@ Trace
     ├── witnesses: Issuer
     └── payload: { issuer: Issuer, owner: Alice, name: GOLD, quantity: 100 }
 
+note: witnesses shows only read-as parties; other parties may also see these events.
 ```
 The output has a header and a tree of events, where each event is one line, like `[ID] KIND Template.Choice`. See [Reading trace output](./reference/reading-trace-output.md) for the details of every field.
 
@@ -111,6 +112,8 @@ Trace
     ├── observers: Alice
     ├── witnesses: Alice
     └── payload: { issuer: Issuer, owner: Alice, name: GOLD, quantity: 100 }
+
+note: witnesses shows only read-as parties; other parties may also see these events.
 ```
 `Alice` is the owner of the asset, so she sees the same tree.
 
