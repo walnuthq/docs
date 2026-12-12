@@ -8,23 +8,23 @@ description: 'Compare transactions'
 Each comparison below uses the update IDs and files from the commands in this block, so run them first:
 ```bash
 # a GOLD asset with quantity 100
-dpm trace submit --submitter "$LEDGER" --act-as "$ISSUER" \
+dpm trace submit --ledger-url "$LEDGER" --act-as "$ISSUER" \
   --template '#asset:Asset:Asset' \
   --arg issuer="$ISSUER" --arg owner="$ALICE" --arg name=GOLD --arg quantity=100
 
 # a SILVER asset with quantity 50
-dpm trace submit --submitter "$LEDGER" --act-as "$ISSUER" \
+dpm trace submit --ledger-url "$LEDGER" --act-as "$ISSUER" \
   --template '#asset:Asset:Asset' \
   --arg issuer="$ISSUER" --arg owner="$ALICE" --arg name=SILVER --arg quantity=50
 
 # the GOLD command, prepared and not committed
-dpm trace prepare --submitter "$LEDGER" --act-as "$ISSUER" \
+dpm trace prepare --ledger-url "$LEDGER" --act-as "$ISSUER" \
   --template '#asset:Asset:Asset' \
   --arg issuer="$ISSUER" --arg owner="$ALICE" --arg name=GOLD --arg quantity=100 \
   --export create.prepared.json
 
 # the GOLD command with quantity 0, which fails and is saved as a completion file
-dpm trace submit --submitter "$LEDGER" --act-as "$ISSUER" \
+dpm trace submit --ledger-url "$LEDGER" --act-as "$ISSUER" \
   --template '#asset:Asset:Asset' \
   --arg issuer="$ISSUER" --arg owner="$ALICE" --arg name=GOLD --arg quantity=0 \
   --export failed-create.completion.json
@@ -32,7 +32,7 @@ dpm trace submit --submitter "$LEDGER" --act-as "$ISSUER" \
 To see how two committed updates differ, pass their update IDs, the baseline first and the candidate second. Replace `<gold-update-id>` and `<silver-update-id>` with the update IDs printed by the first two commands above.
 ```bash
 dpm trace compare <gold-update-id> <silver-update-id> \
-  --submitter "$LEDGER" --read-as "$ISSUER"
+  --ledger-url "$LEDGER" --read-as "$ISSUER"
 ```
 Output:
 ```bash
@@ -53,7 +53,7 @@ To check that the ledger committed what you prepared, compare the prepared file 
 dpm trace compare \
   --prepared create.prepared.json \
   --update <gold-update-id> \
-  --submitter "$LEDGER" --read-as "$ISSUER"
+  --ledger-url "$LEDGER" --read-as "$ISSUER"
 ```
 Output:
 ```bash

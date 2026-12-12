@@ -7,20 +7,20 @@ description: 'Find a command by its ID'
 `dpm trace submit` generates a command ID for you, but you can set your own with `--command-id`. `--command-id` asks the participant's completions, so it finds commands that were accepted and commands rejected after sequencing. A command rejected before sequencing has no completion to find. Submit these two commands with your own command IDs:
 ```bash
 # a command rejected before sequencing, because an Asset with quantity 0 breaks the template precondition
-dpm trace submit --submitter "$LEDGER" --act-as "$ISSUER" \
+dpm trace submit --ledger-url "$LEDGER" --act-as "$ISSUER" \
   --command-id zero-asset \
   --template '#asset:Asset:Asset' \
   --arg issuer="$ISSUER" --arg owner="$ALICE" --arg name=GOLD --arg quantity=0
 
 # a command that succeeds
-dpm trace submit --submitter "$LEDGER" --act-as "$ISSUER" \
+dpm trace submit --ledger-url "$LEDGER" --act-as "$ISSUER" \
   --command-id create-gold-asset \
   --template '#asset:Asset:Asset' \
   --arg issuer="$ISSUER" --arg owner="$ALICE" --arg name=GOLD --arg quantity=100
 ```
 Look up the one that failed:
 ```bash
-dpm trace --command-id zero-asset --submitter "$LEDGER" --act-as "$ISSUER"
+dpm trace --command-id zero-asset --ledger-url "$LEDGER" --act-as "$ISSUER"
 ```
 Output:
 ```bash
@@ -32,7 +32,7 @@ If the command was sequenced, it may be outside the queried window: widen it wit
 
 Now look up the one that succeeded:
 ```bash
-dpm trace --command-id create-gold-asset --submitter "$LEDGER" --act-as "$ISSUER"
+dpm trace --command-id create-gold-asset --ledger-url "$LEDGER" --act-as "$ISSUER"
 ```
 Output:
 ```bash
@@ -53,18 +53,18 @@ The completion is committed, and it gives the update ID of the command.
 
 A command rejected after sequencing has a completion, so `--command-id` finds it. One way to get such a rejection is to submit two commands that consume the same contract at the same time. The first one locks the contract, and the participant rejects the second with `LOCAL_VERDICT_LOCKED_CONTRACTS`. Create an asset for the two commands to use:
 ```bash
-dpm trace submit --submitter "$LEDGER" --act-as "$ISSUER" \
+dpm trace submit --ledger-url "$LEDGER" --act-as "$ISSUER" \
   --template '#asset:Asset:Asset' \
   --arg issuer="$ISSUER" --arg owner="$ALICE" --arg name=RACE --arg quantity=10
 ```
 Trace it with `--print-json`, using the update ID it printed:
 ```bash
-dpm trace <update-id> --submitter "$LEDGER" --read-as "$ISSUER" --print-json
+dpm trace <update-id> --ledger-url "$LEDGER" --read-as "$ISSUER" --print-json
 ```
 Copy the value of the `contractId` line, then submit two transfers of that contract at the same time:
 ```bash
 for id in race-a race-b; do
-  dpm trace submit --submitter "$LEDGER" --act-as "$ALICE" \
+  dpm trace submit --ledger-url "$LEDGER" --act-as "$ALICE" \
     --command-id "$id" \
     --template '#asset:Asset:Asset' --choice Transfer \
     --contract-id <contract-id> \
@@ -89,7 +89,7 @@ Either command can be the one rejected, and if the first transfer commits before
 
 Look up the rejected command:
 ```bash
-dpm trace --command-id race-a --submitter "$LEDGER" --act-as "$ALICE"
+dpm trace --command-id race-a --ledger-url "$LEDGER" --act-as "$ALICE"
 ```
 Output:
 ```bash
@@ -111,7 +111,7 @@ The command failed, but it was sequenced, so the participant has its completion.
 
 A command that reuses a command ID with the same act-as party is rejected before sequencing with `DUPLICATE_COMMAND`. Submit the `create-gold-asset` command from above again:
 ```bash
-dpm trace submit --submitter "$LEDGER" --act-as "$ISSUER" \
+dpm trace submit --ledger-url "$LEDGER" --act-as "$ISSUER" \
   --command-id create-gold-asset \
   --template '#asset:Asset:Asset' \
   --arg issuer="$ISSUER" --arg owner="$ALICE" --arg name=GOLD --arg quantity=100
@@ -131,7 +131,7 @@ Output:
 ```
 Look up the command ID again:
 ```bash
-dpm trace --command-id create-gold-asset --submitter "$LEDGER" --act-as "$ISSUER"
+dpm trace --command-id create-gold-asset --ledger-url "$LEDGER" --act-as "$ISSUER"
 ```
 Output:
 ```bash

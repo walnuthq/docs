@@ -33,7 +33,7 @@ dpm trace <update-id>
 
 | Config key | Flag | Environment variable |
 | --- | --- | --- |
-| `ledgerUrl` | `--submitter` | `DPM_TRACE_LEDGER_URL` |
+| `ledgerUrl` | `--ledger-url` | `DPM_TRACE_LEDGER_URL` |
 | `readAs` | `--read-as` | `DPM_TRACE_READ_AS` |
 | `token` | `--token` | `DPM_TRACE_TOKEN` |
 | `tokenFile` | `--token-file` | `DPM_TRACE_TOKEN_FILE` |

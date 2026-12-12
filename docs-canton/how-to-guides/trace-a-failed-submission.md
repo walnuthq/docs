@@ -7,7 +7,7 @@ description: 'Trace a failed submission'
 To get a rejection, create an `Asset` with quantity `0`. The template requires a positive quantity, so the participant rejects it before sequencing:
 ```bash
 dpm trace submit \
-  --submitter "$LEDGER" \
+  --ledger-url "$LEDGER" \
   --act-as "$ISSUER" \
   --template '#asset:Asset:Asset' \
   --arg issuer="$ISSUER" --arg owner="$ALICE" \
@@ -29,7 +29,7 @@ Output:
 The summary above is not saved anywhere. To keep the rejection, run the same command again with `--export`:
 ```bash
 dpm trace submit \
-  --submitter "$LEDGER" \
+  --ledger-url "$LEDGER" \
   --act-as "$ISSUER" \
   --template '#asset:Asset:Asset' \
   --arg issuer="$ISSUER" --arg owner="$ALICE" \

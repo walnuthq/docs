@@ -8,13 +8,13 @@ description: 'Visualize a transaction'
 
 First, create a `SILVER` asset with quantity 50. The command prints its update ID:
 ```bash
-dpm trace submit --submitter "$LEDGER" --act-as "$ISSUER" \
+dpm trace submit --ledger-url "$LEDGER" --act-as "$ISSUER" \
   --template '#asset:Asset:Asset' \
   --arg issuer="$ISSUER" --arg owner="$ALICE" --arg name=SILVER --arg quantity=50
 ```
 Trace it with `--print-json`, using the update ID it printed:
 ```bash
-dpm trace <update-id> --submitter "$LEDGER" --read-as "$ISSUER" --print-json
+dpm trace <update-id> --ledger-url "$LEDGER" --read-as "$ISSUER" --print-json
 ```
 The JSON has one event, with `"kind": "create"`. Copy the value of its `contractId` line, which looks like this:
 ```bash
@@ -23,7 +23,7 @@ The JSON has one event, with `"kind": "create"`. Copy the value of its `contract
 To get a tree with more than one level, `Split` the asset into two assets, 30 and 20, passing that value as `--contract-id`:
 ```bash
 dpm trace submit \
-  --submitter "$LEDGER" --act-as "$ALICE" \
+  --ledger-url "$LEDGER" --act-as "$ALICE" \
   --template '#asset:Asset:Asset' --choice Split \
   --contract-id <contract-id> \
   --arg splitQuantity=20
@@ -35,7 +35,7 @@ The output is the update ID:
 Trace the `Split` with `--visualize` to step through it:
 ```bash
 dpm trace 12207ec3bd95e9d532337c69ff3e87585d9cd40f9824fc9bd26dd98e067f52aa02d0 \
-  --submitter "$LEDGER" --read-as "$ALICE" --visualize
+  --ledger-url "$LEDGER" --read-as "$ALICE" --visualize
 ```
 Output:
 ```bash
@@ -187,7 +187,7 @@ For the `Split` above, the file needs the `Asset` template and its `Split` choic
 
 Open the `Split` again with the file:
 ```bash
-dpm trace <update-id> --submitter "$LEDGER" --read-as "$ALICE" --visualize \
+dpm trace <update-id> --ledger-url "$LEDGER" --read-as "$ALICE" --visualize \
   --debug-info asset-debug-info.json
 ```
 Each step now has a `source:` line, and `s` prints the code around it:
@@ -223,7 +223,7 @@ The test fixture [`token-debug-info.json`](https://github.com/walnuthq/dpm-trace
 
 To see how another party's view differs, `Transfer` the asset of 20 from `Alice` to `Bob`. Pass its contract ID, the `_2` value in the `Split` choice result:
 ```bash
-dpm trace submit --submitter "$LEDGER" --act-as "$ALICE" \
+dpm trace submit --ledger-url "$LEDGER" --act-as "$ALICE" \
   --template '#asset:Asset:Asset' --choice Transfer \
   --contract-id 00f04fd3aca0bc75ee1ac26cc41804b5813fcadfa9a9f148e5ad96e66f2aebb6b4ca121220414036024dbd8259d8086f6c59eabe3dff454fdb7571c06137b52c79a524509d \
   --arg newOwner="$BOB"
@@ -235,7 +235,7 @@ The output is the update ID:
 Open it as `Alice`, and type `tree` and `diff`:
 ```bash
 dpm trace 12205436b20e0bf35b0b4c982dbf0070866ae2d270bbc298ff025fb6cbfe2da692a5 \
-  --submitter "$LEDGER" --read-as "$ALICE" --visualize
+  --ledger-url "$LEDGER" --read-as "$ALICE" --visualize
 ```
 Output:
 ```bash
@@ -255,7 +255,7 @@ dpm-trace[Alice]> q
 `Alice` sees the `Transfer` exercise and the new asset it created for `Bob`. Now open the same update as `Bob`, on his own participant. `LEDGER2` is the JSON Ledger API of `participant2`, set by `up.sh`:
 ```bash
 dpm trace 12205436b20e0bf35b0b4c982dbf0070866ae2d270bbc298ff025fb6cbfe2da692a5 \
-  --submitter "$LEDGER2" --read-as "$BOB" --visualize
+  --ledger-url "$LEDGER2" --read-as "$BOB" --visualize
 ```
 If you run this right after the transfer, the update may not have reached `participant2` yet. Add `--wait <seconds>` to retry until it is visible.
 
