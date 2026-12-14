@@ -46,7 +46,7 @@ Output:
 
   Context   read-as Issuer::12206747...278dc7   sync 2026-10-21T13:01:09.567424Z
 ```
-Each change names the field that moved. A change inside a record, a list or a variant is reported at its path, such as `terms.price.amount` or `inputHoldingCids[1]`. The compact view lists the first three changes of an event and says how many more there are; `--full` lists all of them.
+Each change names the field that moved. A change inside a record, a list or a variant is reported at its path, such as `terms.price.amount` or `inputHoldingCids[1]`. The compact view lists the first three changes of an event and says how many more there are; `--verbose` lists all of them.
 
 To check that the ledger committed what you prepared, compare the prepared file with the GOLD update. Use the same `<gold-update-id>` as above.
 ```bash

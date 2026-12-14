@@ -41,6 +41,15 @@ The HTTP status code tells you which problem you have:
 - HTTP 401: the token is missing, invalid or expired. Get a new token.
 - HTTP 403: the token is valid, but the user lacks the right for the party. Check the user's rights.
 
+The participant's own message is only `A security-sensitive error has been received`, so `dpm trace` adds a `hint:` line. On a 403 it names the user from the token's `sub` claim, the right it needs, and the party:
+```
+✗ submission failed  HTTP 403
+  'A security-sensitive error has been received'
+  hint: check that user "<user-id>" exists on this participant and has CanActAs for <party-id>
+```
+
+On a 401 the hint says to pass `--token` or `--token-file` when you gave no token, and otherwise to check that the token has not expired and is signed with the key the participant expects. `submit` and `prepare` exit 1 on a 401 or 403, even with `--allow-fail`, because the participant never read the command.
+
 To check them, send two requests to the participant's JSON Ledger API with the same token. The first returns the user id the token belongs to, the second lists that user's rights:
 ```bash
 curl -H "Authorization: Bearer $(cat token.txt)" \

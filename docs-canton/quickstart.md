@@ -8,7 +8,7 @@ This quickstart takes you from a running ledger to a traced transaction: set up 
 Before you start:
 - `dpm trace` is registered, as described in [Register with DPM](./install.md#register-with-dpm).
 - You have the `examples/` directory with the ledger example, which comes with both the release archive and a clone of the [repository](https://github.com/walnuthq/dpm-trace), and you run the commands below from the directory that contains it.
-- Java 17 or newer, `curl`, and `python3` are on your `PATH`.
+- Java 17 or newer from an OpenJDK build (not Oracle JDK, see [Install](./install.md)), `curl`, and `python3` are on your `PATH`.
 - The Canton JAR is in the DPM cache. If it is missing, run `dpm install <sdk-version>`, or set `CANTON_JAR=<path-to-canton.jar>`.
 ## Set up the example ledger
 The example used in these docs comes from [examples/asset](https://github.com/walnuthq/dpm-trace/tree/main/examples/asset). Its `Asset` template has an issuer, an owner, a name, and a quantity. The owner can `Split` it into two assets, `Transfer` it, `Withdraw` part of its quantity, or `Burn` it.

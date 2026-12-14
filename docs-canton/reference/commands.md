@@ -54,7 +54,7 @@ dpm trace compare --prepared <file> --update <update-id> --ledger-url <url> --re
 dpm trace compare --prepared <file> --completion-file <file>
 ```
 
-Changes are reported per field, at their path, such as `terms.price.amount`; the compact view shows the first three per event and `--full` shows all. With `--print-json`, `diff.changes` lists every changed path with both values.
+Changes are reported per field, at their path, such as `terms.price.amount`; the compact view shows the first three per event and `--verbose` shows all. With `--print-json`, `diff.changes` lists every changed path with both values.
 
 `compare` exits 0 when it could compare, whatever it found. With `--exit-code` it exits 1 when the two sides differ or the completion did not commit. Contract ids are not compared, because every run creates contracts with new ids. Errors, such as a missing file, an unreachable ledger or an unknown flag, exit 2.
 

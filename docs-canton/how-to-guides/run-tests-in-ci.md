@@ -196,7 +196,7 @@ To test against a real ledger instead of the in-memory one, you need:
 - [`lit`](https://pypi.org/project/lit/)
 - [`FileCheck`](https://pypi.org/project/filecheck/)
 
-To boot a local Canton, which is the default, you also need a Canton JAR, which DPM keeps under `~/.dpm/cache/components/canton-open-source/<sdk-version>/lib/`, and Java 17 or newer. Attaching to participants that are already running needs no local Canton JAR. The example builds the DAR, which needs Java for that step; pass `--dar <file>` to use a prebuilt DAR.
+To boot a local Canton, which is the default, you also need a Canton JAR, which DPM keeps under `~/.dpm/cache/components/canton-open-source/<sdk-version>/lib/`, and Java 17 or newer from an OpenJDK build; `dpm trace test` refuses Oracle JDK, which cannot load Canton's unsigned JAR. Attaching to participants that are already running needs no local Canton JAR. The example builds the DAR, which needs Java for that step; pass `--dar <file>` to use a prebuilt DAR.
 
 Then run the suite with `--integration`. It starts a local Canton, runs a `lit` suite against it, and stops it. The suite directory, here `itests`, must exist in the package directory and contain a `lit.cfg.py`. `--parties Name@N` places each party on participant `N`, so `Alice@1,Bob@2` puts `Alice` on participant 1 and `Bob` on participant 2:
 ```bash
