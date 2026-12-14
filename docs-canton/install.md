@@ -25,14 +25,14 @@ To change the defaults, set these variables before `sh`:
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `VERSION` | latest release | Release to install, for example `0.1.4`. |
+| `VERSION` | latest release | Release to install, for example `0.1.5`. |
 | `INSTALL_DIR` | `~/.local/bin` | Directory for the binary. |
 | `DPM_HOME` | `~/.dpm` | DPM home to register into. |
 | `NO_REGISTER` | unset | Set to `1` to skip registration with DPM. |
 
 For example:
 ```bash
-curl -fsSL https://raw.githubusercontent.com/walnuthq/dpm-trace/main/install.sh | VERSION=0.1.4 sh
+curl -fsSL https://raw.githubusercontent.com/walnuthq/dpm-trace/main/install.sh | VERSION=0.1.5 sh
 ```
 If you install a new SDK later, run `dpm-trace install-plugin --sdk-version <sdk-version>` or run the script again. On Windows, use the release archive.
 
@@ -113,5 +113,5 @@ To use the component, remove `sdk-version` from `daml.yaml` and `multi-package.y
 :::
 
 :::note
-`dpm build` and the local Canton also need a Java runtime version 17 or newer.
+`dpm build` and the local Canton also need a Java runtime version 17 or newer, from an OpenJDK build such as Temurin, Zulu or Homebrew `openjdk`. Oracle JDK does not work: it loads only signed JCE providers, Canton's JAR is unsigned, and every submission fails with `A security-sensitive error has been received`.
 :::
